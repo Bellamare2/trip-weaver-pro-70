@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
 function Landing() {
   return (
     <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 pb-6 pt-[calc(1.5rem_+_env(safe-area-inset-top))]">
         <div className="flex items-center gap-3">
           <img src={logo} alt="Trip Inn by Bellamare" className="h-10 w-10 rounded-md object-cover" />
           <span className="font-display text-xl font-semibold text-primary">

@@ -98,7 +98,7 @@ function AppLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background md:flex-row">
       {/* Mobile top bar */}
-      <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-sidebar-border/40 bg-sidebar px-4 py-3 text-sidebar-foreground md:hidden">
+      <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-sidebar-border/40 bg-sidebar px-4 pb-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] text-sidebar-foreground md:hidden">
         <Link to="/app" className="flex items-center gap-2">
           <img src={logoNavy} alt="Bellamare" className="h-8 w-8 rounded-sm object-cover ring-1 ring-gold/40" />
           <span className="font-display text-base tracking-wide">Bellamare</span>
@@ -113,7 +113,7 @@ function AppLayout() {
       </header>
 
       {open && (
-        <nav className="no-print fixed inset-x-0 top-[52px] z-20 max-h-[80vh] overflow-y-auto border-b border-sidebar-border/40 bg-sidebar p-3 text-sidebar-foreground md:hidden">
+        <nav className="no-print fixed inset-x-0 top-[calc(52px_+_env(safe-area-inset-top))] z-20 max-h-[80vh] overflow-y-auto border-b border-sidebar-border/40 bg-sidebar p-3 text-sidebar-foreground md:hidden">
           {groups.map((g) => (
             <div key={g.label} className="mb-3">
               <p className="px-3 pb-1.5 text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/40">{g.label}</p>
