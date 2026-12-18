@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,7 +23,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           date: string
-          details: Json
+          details: NonNullable<Json>
           duration_minutes: number | null
           guest_id: string | null
           id: string
@@ -43,6 +43,7 @@ export type Database = {
           updated_by: string | null
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           category?: string
@@ -51,7 +52,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           date: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_minutes?: number | null
           guest_id?: string | null
           id?: string
@@ -79,7 +80,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           date?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_minutes?: number | null
           guest_id?: string | null
           id?: string
@@ -121,17 +122,18 @@ export type Database = {
           action: string
           changed_by: string | null
           changed_by_name: string | null
-          changes: Json
+          changes: NonNullable<Json>
           created_at: string
           id: string
           record_id: string
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           changed_by?: string | null
           changed_by_name?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           id?: string
           record_id: string
@@ -141,7 +143,7 @@ export type Database = {
           action?: string
           changed_by?: string | null
           changed_by_name?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           id?: string
           record_id?: string
@@ -162,6 +164,7 @@ export type Database = {
           property_id: string
           vendor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_usd?: number
           category?: string
@@ -233,6 +236,7 @@ export type Database = {
           vip_notes: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           allergies?: string | null
           check_in?: string | null
@@ -304,6 +308,7 @@ export type Database = {
           priority: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -348,6 +353,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -403,6 +409,7 @@ export type Database = {
           updated_by: string | null
           vendor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cost_estimate?: number | null
           created_at?: string
@@ -463,6 +470,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -484,45 +492,46 @@ export type Database = {
           alarm_company: string | null
           community: string | null
           created_at: string
-          emergency_contacts: Json
+          emergency_contacts: NonNullable<Json>
           floor_plan_url: string | null
           gate_codes: string | null
           gps: string | null
           id: string
-          insurance: Json
+          insurance: NonNullable<Json>
           name: string
           notes: string | null
           owner_email: string | null
           owner_name: string | null
           owner_phone: string | null
           photos: string[]
-          property_tax: Json
+          property_tax: NonNullable<Json>
           updated_at: string
-          utility_providers: Json
+          utility_providers: NonNullable<Json>
           wifi_password: string | null
           wifi_ssid: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           alarm_code?: string | null
           alarm_company?: string | null
           community?: string | null
           created_at?: string
-          emergency_contacts?: Json
+          emergency_contacts?: NonNullable<Json>
           floor_plan_url?: string | null
           gate_codes?: string | null
           gps?: string | null
           id?: string
-          insurance?: Json
+          insurance?: NonNullable<Json>
           name: string
           notes?: string | null
           owner_email?: string | null
           owner_name?: string | null
           owner_phone?: string | null
           photos?: string[]
-          property_tax?: Json
+          property_tax?: NonNullable<Json>
           updated_at?: string
-          utility_providers?: Json
+          utility_providers?: NonNullable<Json>
           wifi_password?: string | null
           wifi_ssid?: string | null
         }
@@ -532,21 +541,21 @@ export type Database = {
           alarm_company?: string | null
           community?: string | null
           created_at?: string
-          emergency_contacts?: Json
+          emergency_contacts?: NonNullable<Json>
           floor_plan_url?: string | null
           gate_codes?: string | null
           gps?: string | null
           id?: string
-          insurance?: Json
+          insurance?: NonNullable<Json>
           name?: string
           notes?: string | null
           owner_email?: string | null
           owner_name?: string | null
           owner_phone?: string | null
           photos?: string[]
-          property_tax?: Json
+          property_tax?: NonNullable<Json>
           updated_at?: string
-          utility_providers?: Json
+          utility_providers?: NonNullable<Json>
           wifi_password?: string | null
           wifi_ssid?: string | null
         }
@@ -562,6 +571,7 @@ export type Database = {
           property_id: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -598,6 +608,7 @@ export type Database = {
           role: string
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -646,6 +657,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adults?: number | null
           check_in?: string | null
@@ -694,19 +706,20 @@ export type Database = {
           created_by: string | null
           guest_id: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           property_id: string
           scheduled_date: string | null
           type: string
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           guest_id?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           property_id: string
           scheduled_date?: string | null
           type?: string
@@ -718,7 +731,7 @@ export type Database = {
           created_by?: string | null
           guest_id?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           property_id?: string
           scheduled_date?: string | null
           type?: string
@@ -748,6 +761,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -778,6 +792,7 @@ export type Database = {
           vin: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           battery_status?: string | null
           created_at?: string
@@ -836,6 +851,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           contact_name?: string | null
